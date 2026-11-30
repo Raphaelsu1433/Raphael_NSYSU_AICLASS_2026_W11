@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>美食轉盤｜西子灣今天吃什麼</title>
+  <meta name="description" content="轉一下決定今天吃哪一類，再列出西子灣隧道 5 公里內的餐廳。">
+  <link rel="icon" type="image/png" href="./assets/crab.png">
+  <link rel="preload" href="./fonts/Cubic_11.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#/">
+      <img src="./assets/crab.png" alt="" width="48" height="48">
+      <span>美食轉盤</span>
+    </a>
+    <p class="site-header__sub">起點：<span id="origin-name"></span>　範圍：<span id="radius"></span> 公里內</p>
+  </header>
+
+  <main>
+    <!-- 轉盤頁 #/ -->
+    <section id="view-home" class="view view-home" aria-labelledby="home-title">
+      <h1 id="home-title" class="sr-only">轉盤</h1>
+
+      <div class="wheel-col">
+        <div id="wheel-stage" class="wheel-stage">
+          <div class="wheel-pointer" aria-hidden="true"></div>
+          <canvas id="wheel" class="wheel" width="240" height="240" role="img" aria-label="美食類型轉盤"></canvas>
+        </div>
+        <button id="spin-btn" type="button" class="btn btn--big">開轉！</button>
+      </div>
+
+      <aside class="panel type-panel" aria-labelledby="type-title">
+        <div class="panel__head">
+          <h2 id="type-title">類型管理</h2>
+          <span id="type-count" class="pill"></span>
+        </div>
+        <ul id="type-list" class="type-list"></ul>
+        <form id="add-form" class="add-form" autocomplete="off">
+          <label for="add-input" class="sr-only">新類型名稱</label>
+          <input id="add-input" type="text" maxlength="20">
+          <button id="add-btn" type="submit" class="btn btn--small">新增</button>
+        </form>
+        <p id="type-msg" class="type-msg" role="status" aria-live="polite"></p>
+        <button id="reset-btn" type="button" class="btn btn--small btn--ghost">恢復預設</button>
+        <p class="panel__hint">2–16 個類型；變動會存在這台瀏覽器。</p>
+      </aside>
+    </section>
+
+    <!-- 列表頁 #/list/<類型 id> -->
+    <section id="view-list" class="view view-list" hidden aria-labelledby="list-title">
+      <div class="list-head panel">
+        <button id="back-btn" type="button" class="btn btn--small btn--ghost">← 回轉盤</button>
+        <h1 class="list-head__title">
+          <img id="list-icon" src="" alt="" width="48" height="48">
+          <span id="list-title"></span>
+        </h1>
+        <button id="random-btn" type="button" class="btn btn--small">隨機再抽一間</button>
+      </div>
+      <p id="list-summary" class="list-summary"></p>
+      <p id="pick-msg" class="pick-msg" role="status" aria-live="polite"></p>
+      <ol id="cards" class="cards"></ol>
+      <div id="empty" class="empty panel" hidden></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>距離為起點到店家的直線距離，不是實際路程。價格與營業狀況會變動，請以現場與 Google 地圖為準。</p>
+    <p>字型：俐方體 11 號（Cubic 11），SIL OFL 1.1。像素圖示為本站自繪。</p>
+  </footer>
+
+  <!-- 結果視窗 -->
+  <div id="result" class="dialog-backdrop" hidden>
+    <div class="dialog panel" role="dialog" aria-modal="true" aria-labelledby="result-title">
+      <img id="result-icon" class="dialog__icon" src="" alt="" width="96" height="96">
+      <p id="result-title" class="dialog__title">今天吃：<strong id="result-name"></strong></p>
+      <div class="dialog__actions">
+        <button id="confirm-btn" type="button" class="btn">確定</button>
+        <button id="reroll-btn" type="button" class="btn btn--ghost">重轉</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/config.js"></script>
+  <script src="./data/default-types.js"></script>
+  <script src="./data/restaurants.js"></script>
+  <script src="./js/geo.js"></script>
+  <script src="./js/types.js"></script>
+  <script src="./js/listing.js"></script>
+  <script src="./js/wheel.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
